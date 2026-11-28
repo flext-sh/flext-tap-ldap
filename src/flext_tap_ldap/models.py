@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Tap LDAP models - tap-specific namespace only.
 
 Connection and search shapes come from the parent libraries (``m.Ldap.*`` from
