@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Tap LDAP utilities facade — MRO of ``_utilities`` mixins and composed libs.
 
 Composes the tap's own ``_utilities`` helpers with the flext-meltano and
