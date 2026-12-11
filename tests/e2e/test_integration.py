@@ -1,7 +1,7 @@
 """Behavioral e2e tests for the tap-ldap Singer CLI contract.
 
 Runs the REAL installed console script through the flext-cli SSOT runner
-(``u.Cli.capture``) and asserts the observable stdout catalog, exactly as an
+(``u.Cli.run``) and asserts the observable stdout catalog, exactly as an
 orchestrator invokes the tap. All fixed data comes from the shared
 ``c.Tests`` constants.
 
@@ -38,7 +38,7 @@ class TestsFlextTapLdapIntegration:
             },
         )
         tm.ok(write_result)
-        result = u.Cli.capture(
+        result = u.Cli.run(
             [
                 c.Tests.CONSOLE_SCRIPT,
                 c.Tests.FLAG_CONFIG,
@@ -49,7 +49,7 @@ class TestsFlextTapLdapIntegration:
         )
         if not result.success:
             return False, []
-        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value)
+        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value.stdout)
         streams = [
             u.Cli.JSON_MAPPING_ADAPTER.validate_python(entry)
             for entry in u.Cli.JSON_LIST_ADAPTER.validate_python(catalog["streams"])
