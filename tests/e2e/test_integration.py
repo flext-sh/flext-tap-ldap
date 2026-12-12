@@ -38,7 +38,7 @@ class TestsFlextTapLdapIntegration:
             },
         )
         tm.ok(write_result)
-        result = u.Cli.capture(
+        result = u.Cli.run(
             [
                 c.Tests.CONSOLE_SCRIPT,
                 c.Tests.FLAG_CONFIG,
@@ -49,7 +49,7 @@ class TestsFlextTapLdapIntegration:
         )
         if not result.success:
             return False, []
-        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value)
+        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value.stdout)
         streams = [
             u.Cli.JSON_MAPPING_ADAPTER.validate_python(entry)
             for entry in u.Cli.JSON_LIST_ADAPTER.validate_python(catalog["streams"])
