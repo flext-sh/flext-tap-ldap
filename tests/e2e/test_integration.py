@@ -45,9 +45,7 @@ class TestsFlextTapLdapIntegration:
                 str(config_path),
                 c.Tests.FLAG_DISCOVER,
             ],
-            m.Cli.RunRequest(
-                **dict(m.Cli.ProcessOptions(remove_env_keys=("PYTHONPATH",)))
-            ),
+            m.Cli.RunRequest(remove_env_keys=("PYTHONPATH",)),
         ).map(lambda output: output.stdout.strip())
         if not result.success:
             return False, []
