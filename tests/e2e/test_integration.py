@@ -45,11 +45,13 @@ class TestsFlextTapLdapIntegration:
                 str(config_path),
                 c.Tests.FLAG_DISCOVER,
             ],
-            options=m.Cli.ProcessOptions(remove_env_keys=("PYTHONPATH",)),
-        )
+            m.Cli.RunRequest(
+                **dict(m.Cli.ProcessOptions(remove_env_keys=("PYTHONPATH",)))
+            ),
+        ).map(lambda output: output.stdout.strip())
         if not result.success:
             return False, []
-        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value.stdout)
+        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value)
         streams = [
             u.Cli.JSON_MAPPING_ADAPTER.validate_python(entry)
             for entry in u.Cli.JSON_LIST_ADAPTER.validate_python(catalog["streams"])
