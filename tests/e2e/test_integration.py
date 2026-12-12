@@ -51,7 +51,7 @@ class TestsFlextTapLdapIntegration:
         ).map(lambda output: output.stdout.strip())
         if not result.success:
             return False, []
-        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value.stdout)
+        catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value)
         streams = [
             u.Cli.JSON_MAPPING_ADAPTER.validate_python(entry)
             for entry in u.Cli.JSON_LIST_ADAPTER.validate_python(catalog["streams"])
