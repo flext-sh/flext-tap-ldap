@@ -16,15 +16,10 @@ if TYPE_CHECKING:
     from flext_tap_ldap._models.config import FlextTapLdapModelsConfig
 
 
-__all__: tuple[str, ...] = ("FlextTapLdapModelsBase", "FlextTapLdapModelsConfig")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapModelsBase": ".base",
+    "FlextTapLdapModelsConfig": ".config",
+}
+__all__ = ("FlextTapLdapModelsBase", "FlextTapLdapModelsConfig")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapLdapModelsBase": ".base", "FlextTapLdapModelsConfig": ".config"},
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapLdapModelsBase",
-        "FlextTapLdapModelsConfig",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

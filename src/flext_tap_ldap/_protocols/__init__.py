@@ -16,15 +16,10 @@ if TYPE_CHECKING:
     from flext_tap_ldap._protocols.config import FlextTapLdapProtocolsConfig
 
 
-__all__: tuple[str, ...] = ("FlextTapLdapProtocolsBase", "FlextTapLdapProtocolsConfig")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapProtocolsBase": ".base",
+    "FlextTapLdapProtocolsConfig": ".config",
+}
+__all__ = ("FlextTapLdapProtocolsBase", "FlextTapLdapProtocolsConfig")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapLdapProtocolsBase": ".base", "FlextTapLdapProtocolsConfig": ".config"},
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapLdapProtocolsBase",
-        "FlextTapLdapProtocolsConfig",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -18,18 +18,10 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
-    "FlextTapLdapUtilitiesBase",
-    "FlextTapLdapUtilitiesExtractSupport",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapUtilitiesBase": ".base",
+    "FlextTapLdapUtilitiesExtractSupport": ".extract_support",
+}
+__all__ = ("FlextTapLdapUtilitiesBase", "FlextTapLdapUtilitiesExtractSupport")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapLdapUtilitiesBase": ".base",
-        "FlextTapLdapUtilitiesExtractSupport": ".extract_support",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextTapLdapUtilitiesExtractSupport",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

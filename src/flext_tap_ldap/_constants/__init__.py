@@ -17,23 +17,15 @@ if TYPE_CHECKING:
     from flext_tap_ldap._constants.config import FlextTapLdapConstantsConfig
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapConstantsApi": ".api",
+    "FlextTapLdapConstantsBase": ".base",
+    "FlextTapLdapConstantsConfig": ".config",
+}
+__all__ = (
     "FlextTapLdapConstantsApi",
     "FlextTapLdapConstantsBase",
     "FlextTapLdapConstantsConfig",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapLdapConstantsApi": ".api",
-        "FlextTapLdapConstantsBase": ".base",
-        "FlextTapLdapConstantsConfig": ".config",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapLdapConstantsApi",
-        "FlextTapLdapConstantsConfig",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
