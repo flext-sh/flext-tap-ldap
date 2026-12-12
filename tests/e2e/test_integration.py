@@ -38,15 +38,12 @@ class TestsFlextTapLdapIntegration:
             },
         )
         tm.ok(write_result)
-        result = u.Cli.capture(
-            [
-                c.Tests.CONSOLE_SCRIPT,
-                c.Tests.FLAG_CONFIG,
-                str(config_path),
-                c.Tests.FLAG_DISCOVER,
-            ],
-            options=m.Cli.ProcessOptions(remove_env_keys=("PYTHONPATH",)),
-        )
+        result = u.Cli.run([
+            c.Tests.CONSOLE_SCRIPT,
+            c.Tests.FLAG_CONFIG,
+            str(config_path),
+            c.Tests.FLAG_DISCOVER,
+        ], m.Cli.RunRequest(**dict(m.Cli.ProcessOptions(remove_env_keys=("PYTHONPATH",))))).map(lambda output: output.stdout.strip())
         if not result.success:
             return False, []
         catalog = u.Cli.JSON_MAPPING_ADAPTER.validate_json(result.value)
