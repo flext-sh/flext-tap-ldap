@@ -12,13 +12,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Annotated
 
+from flext_core import FlextSettingsConfig
 from flext_ldap import FlextLdapSettings, m
 
 
 class FlextTapLdapSettings(FlextLdapSettings):
     """Tap LDAP runtime settings; fields under ``settings.TapLdap.*``."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = FlextSettingsConfig.SettingsConfigDict(
         env_prefix="FLEXT_TAP_LDAP_",
         env_nested_delimiter="__",
         extra="ignore",
