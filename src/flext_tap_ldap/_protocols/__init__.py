@@ -23,8 +23,4 @@ install_lazy_exports(
     globals(),
     {"FlextTapLdapProtocolsBase": ".base", "FlextTapLdapProtocolsConfig": ".config"},
     public_exports=__all__,
-    deferred_members=(
-        "FlextTapLdapProtocolsBase",
-        "FlextTapLdapProtocolsConfig",
-    ),
 )

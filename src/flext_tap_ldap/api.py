@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated, override
+from typing import TYPE_CHECKING, Annotated, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
@@ -49,7 +49,23 @@ class FlextTapLdapService(FlextMeltanoTapServiceBase):
         return tap
 
 
-tap_ldap: FlextTapLdapService = FlextTapLdapService.fetch_global()
-"""Process-wide FlextTapLdapService facade singleton from the service container."""
+if TYPE_CHECKING:
+    tap_ldap: FlextTapLdapService
+
+
+def __getattr__(name: str) -> FlextTapLdapService:
+    """Resolve the tap_ldap singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "tap_ldap":
+        return FlextTapLdapService.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapLdapService", "tap_ldap"]
