@@ -46,8 +46,8 @@ class FlextTapLdapSettings(FlextLdapSettings):
         )
 
 
-if TYPE_CHECKING:
-    settings: FlextTapLdapSettings
+settings: FlextTapLdapSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextTapLdapSettings:
