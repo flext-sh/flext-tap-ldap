@@ -14,8 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-import flext_tap_ldap
-from flext_tap_ldap import c, m, p, r, t
+from flext_tap_ldap import c, config, m, p, r, settings, t
 
 
 class FlextTapLdapUtilitiesExtractSupport:
@@ -29,7 +28,7 @@ class FlextTapLdapUtilitiesExtractSupport:
             The resulting ``m.TapLdap.TapLdap``.
 
         """
-        payload: t.JsonMapping = flext_tap_ldap.config.TapLdap.model_dump()
+        payload: t.JsonMapping = config.TapLdap.model_dump()
         return m.TapLdap.TapLdap.model_validate(dict(payload))
 
     @staticmethod
@@ -50,7 +49,7 @@ class FlextTapLdapUtilitiesExtractSupport:
         )
         return m.Meltano.TapSpec(
             tap_name=c.TapLdap.TAP_NAME,
-            config_jsonschema=type(flext_tap_ldap.settings).model_json_schema(),
+            config_jsonschema=type(settings).model_json_schema(),
             streams=streams,
         )
 
@@ -81,9 +80,7 @@ class FlextTapLdapUtilitiesExtractSupport:
             return r[p.Ldap.SearchOptions].fail(f"Unknown stream: {stream_name}")
         return r[p.Ldap.SearchOptions].from_validation(
             {
-                "base_dn": source.get(
-                    "base_dn", (flext_tap_ldap.settings).TapLdap.base_dn
-                ),
+                "base_dn": source.get("base_dn", (settings).TapLdap.base_dn),
                 "filter_str": rule.filter,
                 "attributes": list(rule.attributes),
             },
