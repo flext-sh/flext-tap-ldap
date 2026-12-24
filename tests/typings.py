@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsTypes
 
-from flext_tap_ldap import FlextTapLdapTypes
+from tests import FlextTapLdapTypes
 
 
 class TestsFlextTapLdapTypes(FlextTestsTypes, FlextTapLdapTypes):
