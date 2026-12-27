@@ -15,11 +15,9 @@ if TYPE_CHECKING:
     from flext_tap_ldap.services.extract import FlextTapLdapExtractService
 
 
-__all__: tuple[str, ...] = ("FlextTapLdapExtractService",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapExtractService": ".extract",
+}
+__all__ = ("FlextTapLdapExtractService",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapLdapExtractService": ".extract"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
