@@ -25,6 +25,11 @@ class FlextTapLdapConstantsConfig(FlextTapLdapConstantsBase):
 
     DEFAULT_SEARCH_TIMEOUT: ClassVar[int] = c.Ldap.TIMEOUT
     TAP_NAME: ClassVar[str] = "tap-ldap"
+    STREAM_KIND: ClassVar[str] = "stream"
+    STREAM_SCHEMA_KEY: ClassVar[str] = "schema"
+    STREAM_PRIMARY_KEYS: ClassVar[str] = "primary_keys"
+    STREAM_FILTER: ClassVar[str] = "filter"
+    STREAM_ATTRIBUTES: ClassVar[str] = "attributes"
 
 
 # One declared module owner: the constants facade class. The config-values

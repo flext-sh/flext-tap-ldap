@@ -20,12 +20,12 @@
 - Project class: `integration`
 - Keywords: `data-extraction`, `enterprise`, `etl`, `flext`, `singer`, `tap`, `typed`
 - Main facades: `FlextTapLdapVersion`, `FlextTapLdapConfig`, `FlextTapLdapSettings`,
-  `FlextTapLdapService`, `FlextTapLdapServiceBase`, `FlextTapLdapConstants`,
-  `FlextTapLdapModels`, `FlextTapLdapProtocols` (+2 more)
+  `FlextTapLdapService`, `FlextTapLdapServiceBase`, `FlextTapLdapCli`,
+  `FlextTapLdapConstants`, `FlextTapLdapModels` (+3 more)
 - Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
 - Public symbol exports: `FlextTapLdapVersion`, `FlextTapLdapConfig`, `config`,
   `FlextTapLdapSettings`, `settings`, `FlextTapLdapService`, `tap_ldap`,
-  `FlextTapLdapServiceBase`, `main`, `FlextTapLdapConstants` (+4 more)
+  `FlextTapLdapServiceBase`, `FlextTapLdapCli`, `FlextTapLdapConstants` (+4 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 
