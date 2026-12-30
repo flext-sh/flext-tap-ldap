@@ -14,13 +14,15 @@ from __future__ import annotations
 from flext_ldap import FlextLdapModels
 from flext_meltano import FlextMeltanoModels
 
-from flext_tap_ldap._models import FlextTapLdapModelsBase, FlextTapLdapModelsConfig
+from flext_tap_ldap._models import FlextTapLdapModelsBase
 
 
 class FlextTapLdapModels(FlextMeltanoModels, FlextLdapModels):
     """Models facade for the LDAP tap composed from flext-meltano and flext-ldap."""
 
-    class TapLdap(FlextTapLdapModelsBase, FlextTapLdapModelsConfig):
+    class TapLdap(
+        FlextTapLdapModelsBase,
+    ):
         """Tap LDAP namespace for cross-project access."""
 
 

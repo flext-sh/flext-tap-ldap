@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from flext_ldap import u
+
 from flext_tap_ldap import c, config, m, p, r, settings, t
 
 
@@ -21,15 +23,9 @@ class FlextTapLdapUtilitiesExtractSupport:
     """Extract helpers consumed by the tap services and CLI facade."""
 
     @staticmethod
-    def tap_ldap() -> p.TapLdap.TapLdap:
-        """Validated TapLdap business-rule config (streams and their contracts).
-
-        Returns:
-            The resulting ``m.TapLdap.TapLdap``.
-
-        """
-        payload: t.JsonMapping = config.TapLdap.model_dump()
-        return m.TapLdap.TapLdap.model_validate(dict(payload))
+    def tap_ldap() -> p.EntryCatalog:
+        """Return the validated catalog of configured LDAP streams."""
+        return m.EntryCatalog.from_document(config.TapLdap)
 
     @staticmethod
     def tap_spec() -> p.Meltano.TapSpec:
@@ -41,11 +37,15 @@ class FlextTapLdapUtilitiesExtractSupport:
         """
         streams = tuple(
             m.Meltano.StreamSpec(
-                name=rule.name,
-                json_schema=rule.stream_schema,
-                primary_keys=tuple(rule.primary_keys),
+                name=rule.id,
+                json_schema=u.strict_json_mapping_adapter().validate_python(
+                    rule.payload(c.TapLdap.STREAM_SCHEMA_KEY),
+                ),
+                primary_keys=rule.texts(c.TapLdap.STREAM_PRIMARY_KEYS),
             )
-            for rule in FlextTapLdapUtilitiesExtractSupport.tap_ldap().streams
+            for rule in FlextTapLdapUtilitiesExtractSupport.tap_ldap().entries(
+                c.TapLdap.STREAM_KIND
+            )
         )
         return m.Meltano.TapSpec(
             tap_name=c.TapLdap.TAP_NAME,
@@ -71,8 +71,10 @@ class FlextTapLdapUtilitiesExtractSupport:
         rule = next(
             (
                 item
-                for item in FlextTapLdapUtilitiesExtractSupport.tap_ldap().streams
-                if item.name == stream_name
+                for item in FlextTapLdapUtilitiesExtractSupport.tap_ldap().entries(
+                    c.TapLdap.STREAM_KIND
+                )
+                if item.id == stream_name
             ),
             None,
         )
@@ -81,8 +83,8 @@ class FlextTapLdapUtilitiesExtractSupport:
         return r[p.Ldap.SearchOptions].from_validation(
             {
                 "base_dn": source.get("base_dn", (settings).TapLdap.base_dn),
-                "filter_str": rule.filter,
-                "attributes": list(rule.attributes),
+                "filter_str": rule.text(c.TapLdap.STREAM_FILTER),
+                "attributes": list(rule.texts(c.TapLdap.STREAM_ATTRIBUTES)),
             },
             m.Ldap.SearchOptions,
         )

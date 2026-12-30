@@ -17,10 +17,7 @@ from __future__ import annotations
 from flext_ldap import FlextLdapProtocols
 from flext_meltano import FlextMeltanoProtocols
 
-from flext_tap_ldap._protocols import (
-    FlextTapLdapProtocolsBase,
-    FlextTapLdapProtocolsConfig,
-)
+from flext_tap_ldap._protocols import FlextTapLdapProtocolsBase
 
 
 class FlextTapLdapProtocols(
@@ -31,7 +28,6 @@ class FlextTapLdapProtocols(
 
     class TapLdap(
         FlextTapLdapProtocolsBase,
-        FlextTapLdapProtocolsConfig,
     ):
         """Tap LDAP protocol namespace."""
 

@@ -1,6 +1,12 @@
 TapLdap:
+  kinds:
+    stream:
+      filter: {required: true}
+      primary_keys: {many: true, required: true}
+      attributes: {many: true, required: true}
+      schema: {syntax: json, required: true}
   streams:
-    - name: users
+    - id: users
       filter: "(objectClass=inetOrgPerson)"
       primary_keys: ["dn"]
       attributes:
@@ -26,7 +32,7 @@ TapLdap:
               type: string
           modifyTimestamp:
             type: string
-    - name: groups
+    - id: groups
       filter: "(objectClass=groupOfNames)"
       primary_keys: ["dn"]
       attributes:
@@ -50,7 +56,7 @@ TapLdap:
               type: string
           modifyTimestamp:
             type: string
-    - name: organizational_units
+    - id: organizational_units
       filter: "(objectClass=organizationalUnit)"
       primary_keys: ["dn"]
       attributes:
@@ -68,7 +74,7 @@ TapLdap:
             type: array
             items:
               type: string
-    - name: schema
+    - id: schema
       filter: "(objectClass=subschema)"
       primary_keys: ["dn"]
       attributes:

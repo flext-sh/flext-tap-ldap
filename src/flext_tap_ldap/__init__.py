@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from flext_tap_ldap._settings import FlextTapLdapSettings, settings
     from flext_tap_ldap.api import FlextTapLdapService, tap_ldap
     from flext_tap_ldap.base import FlextTapLdapServiceBase, s
-    from flext_tap_ldap.cli import main
+    from flext_tap_ldap.cli import FlextTapLdapCli
     from flext_tap_ldap.constants import FlextTapLdapConstants, c
     from flext_tap_ldap.models import FlextTapLdapModels, m
     from flext_tap_ldap.protocols import FlextTapLdapProtocols, p
@@ -38,6 +38,7 @@ if TYPE_CHECKING:
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapCli": ".cli",
     "FlextTapLdapConfig": "._config",
     "FlextTapLdapConstants": ".constants",
     "FlextTapLdapModels": ".models",
@@ -62,7 +63,6 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "e": "flext_meltano",
     "h": "flext_meltano",
     "m": ".models",
-    "main": ".cli",
     "p": ".protocols",
     "r": "flext_meltano",
     "s": ".base",
@@ -73,6 +73,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "x": "flext_meltano",
 }
 __all__ = (
+    "FlextTapLdapCli",
     "FlextTapLdapConfig",
     "FlextTapLdapConstants",
     "FlextTapLdapModels",
@@ -97,7 +98,6 @@ __all__ = (
     "e",
     "h",
     "m",
-    "main",
     "p",
     "r",
     "s",

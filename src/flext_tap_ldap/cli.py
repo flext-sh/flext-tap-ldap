@@ -1,4 +1,4 @@
-"""CLI entrypoint for flext-tap-ldap — canonical ``cli:main`` bridge.
+"""CLI entry point for flext-tap-ldap.
 
 Dispatches the flat Singer CLI (``--config`` / ``--discover`` / ``--catalog`` /
 ``--state``) through the declarative service's ``cli_main`` provided by
@@ -16,20 +16,24 @@ from collections.abc import Sequence
 from flext_tap_ldap import FlextTapLdapService
 
 
-def main(args: Sequence[str] | None = None) -> int:
-    """Run the canonical tap-ldap Singer CLI.
+class FlextTapLdapCli:
+    """Dispatch the Singer entry point."""
 
-    Args:
-        args: Optional CLI arguments; ``None`` delegates argv handling to the
-            Singer CLI.
+    @staticmethod
+    def main(args: Sequence[str] | None = None) -> int:
+        """Run the canonical tap-ldap Singer CLI.
 
-    Returns:
-        The resulting ``int``.
+        Args:
+            args: Optional CLI arguments. When omitted, Singer handles argv.
 
-    """
-    # Why: mro-4p0t — meltano Tap.cli_main is int-typed; bind for mypy no-any-return.
-    exit_code: int = FlextTapLdapService().cli_main(args)
-    return exit_code
+        Returns:
+            The resulting exit code.
+
+        """
+        # Why: mro-4p0t — meltano Tap.cli_main is int-typed; bind for mypy
+        # no-any-return.
+        exit_code: int = FlextTapLdapService().cli_main(args)
+        return exit_code
 
 
-__all__: list[str] = ["main"]
+__all__: list[str] = ["FlextTapLdapCli"]

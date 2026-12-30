@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from flext_tests import api, d, e, h, r, td, tf, tk, tm, x
 
     from flext_tap_ldap import (
+        FlextTapLdapCli,
         FlextTapLdapConfig,
         FlextTapLdapConstants,
         FlextTapLdapModels,
@@ -26,7 +27,6 @@ if TYPE_CHECKING:
         FlextTapLdapUtilities,
         FlextTapLdapVersion,
         config,
-        main,
         settings,
         tap_ldap,
     )
@@ -41,6 +41,7 @@ if TYPE_CHECKING:
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapLdapCli": "flext_tap_ldap",
     "FlextTapLdapConfig": "flext_tap_ldap",
     "FlextTapLdapConstants": "flext_tap_ldap",
     "FlextTapLdapExtractService": "flext_tap_ldap.services",
@@ -66,7 +67,6 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "e": "flext_tests",
     "h": "flext_tests",
     "m": ".models",
-    "main": "flext_tap_ldap",
     "p": ".protocols",
     "r": "flext_tests",
     "s": ".base",
@@ -81,6 +81,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "x": "flext_tests",
 }
 __all__ = (
+    "FlextTapLdapCli",
     "FlextTapLdapConfig",
     "FlextTapLdapConstants",
     "FlextTapLdapExtractService",
@@ -106,7 +107,6 @@ __all__ = (
     "e",
     "h",
     "m",
-    "main",
     "p",
     "r",
     "s",
